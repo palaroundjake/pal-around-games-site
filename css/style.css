@@ -178,7 +178,15 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   .nav-inner { column-gap: 8px; }
   .nav-links { gap: 0; }
   .nav-links a { font-size: 14px; padding: 8px 6px; }
-  .nav-links a.nav-cta { margin-left: 4px; padding: 8px 11px; }
+  /* "Buy at / Amazon" on two lines so the full label fits a phone header. */
+  .nav-links a.nav-cta {
+    margin-left: 4px;
+    padding: 6px 9px;
+    white-space: normal;
+    width: min-content;
+    text-align: center;
+    line-height: 1.15;
+  }
 }
 
 /* Very small phones: shrink the logo a touch so all three links still fit. */
