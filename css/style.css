@@ -168,6 +168,10 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   background: var(--color-blue-light);
   color: var(--color-blue-dark);
   margin-left: 6px;
+  /* Same heavy display type as the "Buy at Amazon" button in the hero. */
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .nav-links a.nav-cta:hover {
   background: var(--color-blue);
