@@ -182,7 +182,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   .nav-inner { column-gap: 8px; }
   .nav-links { gap: 0; }
   .nav-links a { font-size: 14px; padding: 8px 6px; }
-  /* "Buy on / Amazon" on two lines so the full label fits a phone header. */
+  /* "Buy / Get Up" on two lines so the label fits a phone header. */
   .nav-links a.nav-cta {
     margin-left: 4px;
     padding: 6px 9px;
