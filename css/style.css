@@ -168,7 +168,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   background: var(--color-blue-light);
   color: var(--color-blue-dark);
   margin-left: 6px;
-  /* Same heavy display type as the "Buy at Amazon" button in the hero. */
+  /* Same heavy display type as the "Buy on Amazon" button in the hero. */
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -182,7 +182,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   .nav-inner { column-gap: 8px; }
   .nav-links { gap: 0; }
   .nav-links a { font-size: 14px; padding: 8px 6px; }
-  /* "Buy at / Amazon" on two lines so the full label fits a phone header. */
+  /* "Buy on / Amazon" on two lines so the full label fits a phone header. */
   .nav-links a.nav-cta {
     margin-left: 4px;
     padding: 6px 9px;
