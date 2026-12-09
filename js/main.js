@@ -14,19 +14,16 @@ window.addEventListener('scroll', () => {
   }, 150);
 }, { passive: true });
 
-// Hero trailer — the banner is a poster; the YouTube player (privacy-enhanced
-// youtube-nocookie domain) is only created once the visitor presses play.
-(() => {
-  const hero = document.getElementById('heroVideo');
-  const frame = hero && hero.querySelector('.hero-frame');
-  if (!frame) return;
-
+// Videos (hero trailer, How to Play) — each is a poster image; the YouTube player
+// (privacy-enhanced youtube-nocookie domain) is only created once the visitor
+// presses play.
+document.querySelectorAll('.video-frame[data-video-id]').forEach((frame) => {
   function play() {
     if (frame.classList.contains('is-playing')) return;
     const iframe = document.createElement('iframe');
     iframe.src = 'https://www.youtube-nocookie.com/embed/' +
-      encodeURIComponent(hero.dataset.videoId) + '?autoplay=1&rel=0&playsinline=1';
-    iframe.title = 'Get Up trailer';
+      encodeURIComponent(frame.dataset.videoId) + '?autoplay=1&rel=0&playsinline=1';
+    iframe.title = frame.dataset.videoTitle || 'Video';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -36,7 +33,7 @@ window.addEventListener('scroll', () => {
   }
 
   frame.addEventListener('click', play);
-})();
+});
 
 // Photo gallery — looping carousel. Each slide is positioned by its offset from
 // the current photo (--o: 0 = main, +/-1 = peeking neighbors, +/-2 = parked

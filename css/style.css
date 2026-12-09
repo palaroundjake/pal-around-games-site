@@ -201,7 +201,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   .nav-links a.nav-cta { padding: 6px 9px; }
 }
 
-/* ===== Hero trailer (poster + player framed on the page background) ===== */
+/* ===== Video players (hero trailer + How to Play): click-to-play poster ===== */
 .hero-banner {
   /* header height + the 40px border above the video */
   padding: calc(var(--header-h) + 40px) 0 0;
@@ -214,7 +214,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
 /* Same width and side margins as the intro text and cards below (.hero-inner). */
 .hero-banner-inner { max-width: 780px; }
 
-.hero-frame {
+.video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
   border-radius: 16px;
@@ -225,7 +225,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
 }
 
 /* The YouTube thumbnail is the poster; the player only loads on click. */
-.hero-frame img {
+.video-frame img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -233,7 +233,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   object-fit: cover;
 }
 
-.hero-play {
+.video-play {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -252,14 +252,14 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
-.hero-play svg { width: 40px; height: 40px; display: block; }
-.hero-play:hover { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
-.hero-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.video-play svg { width: 40px; height: 40px; display: block; }
+.video-play:hover { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
+.video-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
-.hero-frame.is-playing { cursor: default; }
-.hero-frame.is-playing img,
-.hero-frame.is-playing .hero-play { display: none; }
-.hero-frame iframe {
+.video-frame.is-playing { cursor: default; }
+.video-frame.is-playing img,
+.video-frame.is-playing .video-play { display: none; }
+.video-frame iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -769,6 +769,13 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
 }
 
 /* ===== Rulebook ===== */
+/* ===== How to Play video ===== */
+.howto-section {
+  padding: 64px 0 24px;
+}
+.howto-section .section-heading { margin-bottom: 32px; }
+.howto-inner { max-width: 780px; }
+
 .rulebook-section {
   padding: 40px 0;
 }
@@ -1033,7 +1040,8 @@ main section[id] {
 @media (min-width: 861px) {
   /* Box on the left with the quick-facts cards right under it; logo, intro
      and the Notify button fill the right column. */
-  .hero-banner-inner { max-width: 960px; }
+  .hero-banner-inner,
+  .howto-inner { max-width: 960px; }
   .hero-inner {
     max-width: 960px;
     grid-template-columns: 360px 1fr;
