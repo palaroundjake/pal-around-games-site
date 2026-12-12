@@ -853,8 +853,26 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
   border-top: 1px solid var(--color-border);
 }
 
+/* Contact and Wholesale sit side by side, split by a thin divider. */
 .contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 780px;
   text-align: center;
+}
+
+.contact-col { padding: 0 24px; }
+.contact-col + .contact-col { border-left: 1px solid var(--color-border); }
+
+@media (max-width: 700px) {
+  .contact-inner { grid-template-columns: 1fr; }
+  .contact-col { padding: 0; }
+  .contact-col + .contact-col {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
 }
 
 .contact-inner h2 {
