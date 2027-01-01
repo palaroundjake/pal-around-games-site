@@ -770,10 +770,7 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
 
 /* ===== Rulebook ===== */
 /* ===== How to Play video ===== */
-.howto-section {
-  padding: 64px 0 24px;
-}
-.howto-inner { max-width: 780px; }
+.howto-inner { max-width: 780px; margin-bottom: 48px; }
 
 .rulebook-section {
   padding: 40px 0;
