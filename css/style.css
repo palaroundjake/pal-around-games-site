@@ -281,9 +281,11 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   cursor: pointer;
 }
 
-/* The YouTube thumbnail is the poster; the player only loads on click. */
+/* The YouTube thumbnail is the poster, stacked above the player until it's
+   ready (see js/main.js for when the player loads). */
 .video-frame img {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;

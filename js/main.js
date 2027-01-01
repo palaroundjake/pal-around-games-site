@@ -14,25 +14,50 @@ window.addEventListener('scroll', () => {
   }, 150);
 }, { passive: true });
 
-// Videos (hero trailer, How to Play, Playthrough) — each is a poster image; the YouTube player
-// (privacy-enhanced youtube-nocookie domain) is only created once the visitor
-// presses play.
+// Videos (hero trailer, How to Play, Playthrough). YouTube's privacy-enhanced
+// youtube-nocookie domain is used throughout.
+// - Mouse devices: each video is a poster image, and the player is only created
+//   (and autoplayed) once the visitor clicks.
+// - Touch devices: phones won't autoplay a player that's created by the tap, so
+//   the real player is loaded as the video nears the screen. The visitor's one
+//   tap then lands on YouTube itself and starts the video.
+const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
 document.querySelectorAll('.video-frame[data-video-id]').forEach((frame) => {
-  function play() {
-    if (frame.classList.contains('is-playing')) return;
+  function createPlayer(autoplay) {
     const iframe = document.createElement('iframe');
     iframe.src = 'https://www.youtube-nocookie.com/embed/' +
-      encodeURIComponent(frame.dataset.videoId) + '?autoplay=1&rel=0&playsinline=1';
+      encodeURIComponent(frame.dataset.videoId) + '?rel=0&playsinline=1' +
+      (autoplay ? '&autoplay=1' : '');
     iframe.title = frame.dataset.videoTitle || 'Video';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    return iframe;
+  }
+
+  function play() {
+    if (frame.querySelector('iframe')) return;
+    const iframe = createPlayer(true);
     frame.appendChild(iframe);
     frame.classList.add('is-playing');
     iframe.focus();
   }
 
   frame.addEventListener('click', play);
+
+  if (isTouchDevice && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (frame.querySelector('iframe')) return;
+      const iframe = createPlayer(false);
+      // Keep the poster up until the player is ready, so there's no black flash.
+      iframe.addEventListener('load', () => frame.classList.add('is-playing'));
+      frame.appendChild(iframe);
+    }, { rootMargin: '400px 0px' });
+    observer.observe(frame);
+  }
 });
 
 // Photo gallery — looping carousel. Each slide is positioned by its offset from
