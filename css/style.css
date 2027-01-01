@@ -879,7 +879,11 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
 .playthrough-section .section-heading { margin-bottom: 32px; }
 
 .rulebook-section {
-  padding: 40px 0;
+  padding: 64px 0;
+  background-color: var(--color-bg);
+  background-image: url('../assets/images/zigzag-pattern.svg');
+  background-repeat: repeat;
+  background-size: 28px 28px;
 }
 
 .rulebook-inner {
