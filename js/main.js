@@ -94,6 +94,33 @@ document.querySelectorAll('.video-frame[data-video-id]').forEach((frame) => {
   render();
 })();
 
+// Header menu (three-line button)
+(() => {
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
+
+  const setOpen = (open) => {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  const isOpen = () => menu.classList.contains('is-open');
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+})();
+
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
