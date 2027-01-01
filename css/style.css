@@ -201,7 +201,7 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
   .nav-links a.nav-cta { padding: 6px 9px; }
 }
 
-/* ===== Video players (hero trailer + How to Play): click-to-play poster ===== */
+/* ===== Video players (hero trailer, How to Play, Playthrough): click-to-play poster ===== */
 .hero-banner {
   /* header height + the 40px border above the video */
   padding: calc(var(--header-h) + 40px) 0 0;
@@ -769,8 +769,10 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
 }
 
 /* ===== Rulebook ===== */
-/* ===== How to Play video ===== */
-.howto-inner { max-width: 780px; margin-bottom: 48px; }
+/* ===== How to Play and Playthrough videos ===== */
+.video-inner { max-width: 780px; }
+.video-inner-howto { margin-bottom: 48px; }
+.playthrough-section { padding: 64px 0 24px; }
 
 .rulebook-section {
   padding: 40px 0;
@@ -1043,7 +1045,7 @@ main section[id] {
   /* Box on the left with the quick-facts cards right under it; logo, intro
      and the Notify button fill the right column. */
   .hero-banner-inner,
-  .howto-inner { max-width: 960px; }
+  .video-inner { max-width: 960px; }
   .hero-inner {
     max-width: 960px;
     grid-template-columns: 360px 1fr;

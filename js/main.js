@@ -14,7 +14,7 @@ window.addEventListener('scroll', () => {
   }, 150);
 }, { passive: true });
 
-// Videos (hero trailer, How to Play) — each is a poster image; the YouTube player
+// Videos (hero trailer, How to Play, Playthrough) — each is a poster image; the YouTube player
 // (privacy-enhanced youtube-nocookie domain) is only created once the visitor
 // presses play.
 document.querySelectorAll('.video-frame[data-video-id]').forEach((frame) => {
