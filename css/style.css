@@ -832,6 +832,29 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
 }
 
 /* ===== Rulebook ===== */
+/* ===== Solo Mode ===== */
+.solo-section {
+  padding: 64px 0;
+  background-color: var(--color-bg);
+  background-image: url('../assets/images/zigzag-pattern.svg');
+  background-repeat: repeat;
+  background-size: 28px 28px;
+}
+.solo-section .section-heading { margin-bottom: 32px; }
+.solo-section .section-heading p { margin: 0; font-size: 20px; }
+.solo-showcase {
+  max-width: 400px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(34, 32, 27, 0.16);
+}
+.solo-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ===== How to Play and Playthrough videos ===== */
 .video-inner { max-width: 780px; }
 .video-inner-howto { margin-bottom: 48px; }
