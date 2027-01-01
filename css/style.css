@@ -842,7 +842,7 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
   text-align: center;
 }
 .solo-showcase {
-  margin: 0 0 32px;
+  margin: 0 0 24px;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 10px 28px rgba(34, 32, 27, 0.16);
@@ -853,7 +853,7 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
   height: auto;
 }
 .solo-copy { max-width: 640px; margin: 0 auto; }
-.solo-copy .section-heading { margin-bottom: 20px; }
+.solo-inner .section-heading { margin-bottom: 28px; }
 .solo-copy p { margin: 0; font-size: 20px; }
 .solo-copy a {
   color: var(--color-blue-dark);
