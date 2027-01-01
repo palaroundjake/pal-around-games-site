@@ -315,6 +315,10 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
 .video-play:hover { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
 .video-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
+/* Touch devices: once the player underneath is ready, taps go straight to it. */
+.video-frame.is-ready img,
+.video-frame.is-ready .video-play { pointer-events: none; }
+
 .video-frame.is-playing { cursor: default; }
 .video-frame.is-playing img,
 .video-frame.is-playing .video-play { display: none; }

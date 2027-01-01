@@ -15,46 +15,84 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // Videos (hero trailer, How to Play, Playthrough). YouTube's privacy-enhanced
-// youtube-nocookie domain is used throughout.
+// youtube-nocookie domain is used for the players.
 // - Mouse devices: each video is a poster image, and the player is only created
 //   (and autoplayed) once the visitor clicks.
 // - Touch devices: phones won't autoplay a player that's created by the tap, so
-//   the real player is loaded as the video nears the screen. The visitor's one
-//   tap then lands on YouTube itself and starts the video.
+//   the player is loaded underneath the poster as the video nears the screen.
+//   The poster lets the tap pass through to YouTube, and is removed once the
+//   video starts.
 const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
+// YouTube's player API, used on touch devices to find out when a video starts.
+let youTubeApi;
+function loadYouTubeApi() {
+  youTubeApi = youTubeApi || new Promise((resolve, reject) => {
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return youTubeApi;
+}
+
 document.querySelectorAll('.video-frame[data-video-id]').forEach((frame) => {
-  function createPlayer(autoplay) {
+  const showPlayer = () => frame.classList.add('is-playing');
+
+  function createPlayer(query) {
     const iframe = document.createElement('iframe');
     iframe.src = 'https://www.youtube-nocookie.com/embed/' +
-      encodeURIComponent(frame.dataset.videoId) + '?rel=0&playsinline=1' +
-      (autoplay ? '&autoplay=1' : '');
+      encodeURIComponent(frame.dataset.videoId) + '?rel=0&playsinline=1' + query;
     iframe.title = frame.dataset.videoTitle || 'Video';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.appendChild(iframe);
     return iframe;
   }
 
-  function play() {
+  function preloadPlayer() {
     if (frame.querySelector('iframe')) return;
-    const iframe = createPlayer(true);
-    frame.appendChild(iframe);
-    frame.classList.add('is-playing');
-    iframe.focus();
+    const iframe = createPlayer('&enablejsapi=1&origin=' + encodeURIComponent(location.origin));
+    iframe.addEventListener('load', () => {
+      frame.classList.add('is-ready');
+      loadYouTubeApi().then((YT) => {
+        new YT.Player(iframe, {
+          events: {
+            onStateChange: ({ data }) => {
+              if (data === YT.PlayerState.PLAYING || data === YT.PlayerState.BUFFERING) showPlayer();
+            },
+          },
+        });
+      }).catch(showPlayer); // API blocked: fall back to YouTube's own poster
+    }, { once: true });
+    // Backup signal: a tap inside the player moves focus into it.
+    window.addEventListener('blur', () => {
+      setTimeout(() => {
+        if (document.activeElement === iframe) showPlayer();
+      }, 0);
+    });
   }
 
-  frame.addEventListener('click', play);
+  frame.addEventListener('click', () => {
+    let iframe = frame.querySelector('iframe');
+    if (!iframe) {
+      iframe = createPlayer('&autoplay=1');
+      showPlayer();
+    } else if (frame.classList.contains('is-ready')) {
+      showPlayer(); // keyboard or screen reader activation of the play button
+    } else {
+      return;
+    }
+    iframe.focus();
+  });
 
   if (isTouchDevice && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
-      if (frame.querySelector('iframe')) return;
-      const iframe = createPlayer(false);
-      // Keep the poster up until the player is ready, so there's no black flash.
-      iframe.addEventListener('load', () => frame.classList.add('is-playing'));
-      frame.appendChild(iframe);
+      preloadPlayer();
     }, { rootMargin: '400px 0px' });
     observer.observe(frame);
   }
