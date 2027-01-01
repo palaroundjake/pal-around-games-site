@@ -229,6 +229,28 @@ p { margin: 0 0 16px; color: var(--color-text-muted); }
 }
 .nav-menu a:hover { background: var(--color-bg-alt); }
 
+/* The Get Up links sit together on a blue panel under the game's logo. */
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  flex: none; /* keep full height when the menu has to scroll */
+  gap: 2px;
+}
+.nav-group-getup {
+  margin-bottom: 6px;
+  padding: 4px 0;
+  background: rgba(150, 160, 240, 0.18);
+  border-radius: 12px;
+}
+.nav-group-logo {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 8px 14px 4px 10px;
+}
+.nav-group-getup a { color: var(--color-blue-dark); }
+.nav-group-getup a:hover { background: var(--color-surface); }
+
 /* Very small phones: shrink the logo a touch so the header stays roomy. */
 @media (max-width: 360px) {
   :root { --header-h: 71px; }
