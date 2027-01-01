@@ -773,6 +773,7 @@ body.is-scrolling .feature-row.is-visible .icon-alarm {
 .video-inner { max-width: 780px; }
 .video-inner-howto { margin-bottom: 48px; }
 .playthrough-section { padding: 64px 0 24px; }
+.playthrough-section .section-heading { margin-bottom: 32px; }
 
 .rulebook-section {
   padding: 40px 0;
